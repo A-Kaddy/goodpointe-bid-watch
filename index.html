@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bid and RFP watch</title>
+<meta name="description" content="Open government solicitations matching Goodpointe Technology's products and services.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: the plain corporate page of goodpointe.com. White sheet, charcoal text,
+   hairline rules instead of boxes, one blue for links. A reading column with a dates column beside it. */
+:root {
+  color-scheme: light;
+  --paper: #ffffff;
+  --ink: #444444;
+  --heading: #333333;
+  --muted: #777777;
+  --rule: #e1e1e1;
+  --blue: #0277b5;
+  --blue-dark: #003777;
+  --footer: #454545;
+  --display: "Lato", Helvetica, Arial, sans-serif;
+  --body: "Open Sans", Helvetica, Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.65; }
+a { color: var(--blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.wrap { max-width: 1010px; margin: 0 auto; padding: 0 24px; }
+
+.site { border-bottom: 1px solid var(--rule); }
+.site .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding-top: 18px; padding-bottom: 18px; }
+.site img { height: 52px; width: auto; display: block; }
+.site .back { font-size: 13px; color: var(--muted); }
+
+.title { padding: 34px 0 6px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px; }
+h1 { font-family: var(--display); font-weight: 700; font-size: 32px; line-height: 1.2; color: var(--heading); margin: 0; }
+.title p { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+.dates { display: flex; align-items: center; gap: 12px; font-size: 14px; }
+.dates button { font: inherit; background: none; border: 0; padding: 4px 0; color: var(--blue); cursor: pointer; }
+.dates button:hover:not(:disabled) { text-decoration: underline; }
+.dates button:disabled { color: #bbbbbb; cursor: default; }
+select, input[type="search"] { font: inherit; font-size: 14px; color: var(--ink); background: var(--paper); border: 1px solid #cccccc; border-radius: 2px; padding: 6px 8px; }
+
+.summary { padding: 18px 0 22px; border-bottom: 1px solid var(--rule); }
+.summary p { margin: 0; }
+.summary .lead { font-size: 19px; line-height: 1.5; color: var(--heading); max-width: 46em; }
+.summary .note { margin-top: 8px; font-size: 13px; color: var(--muted); max-width: 60em; }
+.summary .fail { color: #a3261c; font-weight: 600; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding: 12px 0; border-bottom: 1px solid var(--rule); font-size: 14px; }
+.bar label { color: var(--muted); }
+.bar select { margin-left: 4px; max-width: 230px; }
+.bar input { flex: 1 1 180px; min-width: 150px; }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: 34px 56px; padding: 30px 0 56px; }
+@media (min-width: 880px) { .cols { grid-template-columns: minmax(0, 1fr) 260px; } }
+section { margin-bottom: 38px; }
+h2 { font-family: var(--display); font-weight: 700; font-size: 21px; color: var(--heading); margin: 0; padding-bottom: 8px; border-bottom: 1px solid var(--rule); }
+h2 small { font-family: var(--body); font-weight: 400; font-size: 13px; color: var(--muted); margin-left: 8px; }
+.group { font-family: var(--display); font-weight: 700; font-size: 14px; color: var(--blue-dark); margin: 22px 0 0; }
+.bid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px 24px; padding: 16px 0; border-bottom: 1px solid var(--rule); }
+.bid h3 { font-family: var(--display); font-weight: 700; font-size: 17px; line-height: 1.35; color: var(--heading); margin: 0 0 2px; }
+.bid p { margin: 0; max-width: 44em; }
+.bid .who { font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+.bid .quote { margin-top: 8px; padding-left: 12px; border-left: 2px solid var(--rule); font-size: 14px; color: var(--muted); }
+.bid .src { margin-top: 8px; font-size: 14px; }
+.bid .facts { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 13px; line-height: 1.6; color: var(--muted); }
+.bid .facts .due { color: var(--heading); font-weight: 600; }
+.bid .facts .soon { color: #a3261c; }
+.bid .facts .new { color: var(--blue-dark); font-weight: 600; }
+@media (min-width: 640px) { .bid { grid-template-columns: minmax(0, 1fr) 150px; } .bid .facts { display: block; text-align: right; } .bid .facts span { display: block; } }
+.none { padding: 16px 0; margin: 0; color: var(--muted); border-bottom: 1px solid var(--rule); }
+aside h2 { font-size: 17px; }
+aside table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.5; }
+aside td { vertical-align: top; padding: 11px 0; border-bottom: 1px solid var(--rule); }
+aside td.when { width: 78px; padding-right: 12px; color: var(--heading); font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+aside td.when span { display: block; font-weight: 400; font-size: 12px; color: var(--muted); }
+aside .about { margin: 26px 0 0; font-size: 13px; color: var(--muted); }
+
+footer { background: var(--footer); color: #d6d6d6; font-size: 13px; }
+footer .wrap { padding-top: 22px; padding-bottom: 24px; }
+footer p { margin: 0; max-width: 62em; }
+footer p + p { margin-top: 6px; color: #b0b0b0; }
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a href="https://goodpointe.com/"><img src="logo.png" alt="Goodpointe Technology"></a>
+    <a class="back" href="https://goodpointe.com/">goodpointe.com</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="title">
+    <div>
+      <h1>Bid and RFP watch</h1>
+      <p id="dateline">Open government solicitations for Goodpointe Technology</p>
+    </div>
+  </div>
+
+  <div class="summary">
+    <p class="lead" id="lead">Loading the latest list.</p>
+    <p class="note" id="note" hidden></p>
+  </div>
+
+  <div class="bar">
+    <label>Section <select id="sec"><option value="all">All</option></select></label>
+    <label>State <select id="st"><option value="all">All</option></select></label>
+    <label>Due <select id="due"><option value="all">Any time</option><option value="14">Within 14 days</option><option value="30">Within 30 days</option></select></label>
+    <input type="search" id="q" placeholder="Search solicitations" aria-label="Search solicitations">
+  </div>
+
+  <div class="cols">
+    <div id="main"></div>
+    <aside>
+      <h2>Closing soon</h2>
+      <table><tbody id="soon"></tbody></table>
+      <p class="about">Every entry links to the official posting. Confirm the deadline and requirements there before acting.</p>
+    </aside>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Goodpointe Technology &middot; 287 E. 6th Street, Suite 200 &middot; St. Paul, MN 55101</p>
+    <p>This list is compiled each morning from public procurement pages by an automated search. It does not cover postings that require a sign-in, and it can miss or misread a posting.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var SECTIONS = [
+    { key: "pavement-software", title: "Pavement management software" },
+    { key: "pavement-surveys", title: "Pavement surveys and data collection" },
+    { key: "planning", title: "Planning and consulting" },
+    { key: "asset-software", title: "Asset management software" },
+    { key: "signs-row", title: "Signs and right of way" },
+    { key: "water-sewer", title: "Water and sewer" },
+    { key: "parks", title: "Parks" },
+    { key: "work-management", title: "Work management" },
+    { key: "vehicle-location", title: "Vehicle location" }
+  ];
+  var state = { bids: [], updated: null, run: null, sec: "all", st: "all", due: "all", q: "" };
+  var $ = function (id) { return document.getElementById(id); };
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function parseDate(s) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ""); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; }
+  function fmt(s, o) { var d = parseDate(s); return d ? d.toLocaleDateString("en-US", o) : s; }
+  function fmtLong(s) { return fmt(s, { weekday: "long", year: "numeric", month: "long", day: "numeric" }); }
+  function fmtShort(s) { return fmt(s, { year: "numeric", month: "short", day: "numeric" }); }
+  function safeUrl(u) { return typeof u === "string" && /^https:\/\//i.test(u) ? u : null; }
+  function today() { var d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+  function daysLeft(b) { var d = parseDate(b.due); return d ? Math.round((d - today()) / 86400000) : null; }
+  function isOpen(b) { var n = daysLeft(b); return (b.status || "open") === "open" && (n === null || n >= 0); }
+  function isNew(b) { return state.updated && b.firstSeen === state.updated; }
+  function byDue(a, b) { return String(a.due || "9999").localeCompare(String(b.due || "9999")); }
+  function plural(n, w) { return n + " " + w + (n === 1 ? "" : "s"); }
+
+  function matches(b) {
+    if (state.sec !== "all" && b.section !== state.sec) return false;
+    if (state.st !== "all" && b.state !== state.st) return false;
+    if (state.due !== "all") { var n = daysLeft(b); if (n === null || n > +state.due) return false; }
+    if (state.q) {
+      var hay = [b.title, b.agency, b.state, b.wants, b.quote, b.source].join(" ").toLowerCase();
+      if (hay.indexOf(state.q) === -1) return false;
+    }
+    return true;
+  }
+  function entry(b) {
+    var box = el("article", "bid"), body = el("div"), side = el("div", "facts"), u = safeUrl(b.url);
+    body.appendChild(el("h3", null, b.title || "Untitled solicitation"));
+    body.appendChild(el("p", "who", [b.agency, b.state].filter(Boolean).join(" \u00b7 ")));
+    if (b.wants) body.appendChild(el("p", null, b.wants));
+    if (b.quote) body.appendChild(el("p", "quote", "\u201c" + b.quote + "\u201d"));
+    if (b.changeNote) body.appendChild(el("p", "src", "Changed: " + b.changeNote));
+    if (u) {
+      var src = el("p", "src"), a = el("a", null, "Official posting" + (b.source ? " (" + b.source + ")" : ""));
+      a.href = u; a.target = "_blank"; a.rel = "noopener noreferrer";
+      src.appendChild(a); body.appendChild(src);
+    }
+    var n = daysLeft(b);
+    side.appendChild(el("span", "due" + (n !== null && n <= 14 ? " soon" : ""), b.due ? "Due " + fmtShort(b.due) : (b.dueNote || "Due date not stated")));
+    if (n !== null) side.appendChild(el("span", null, n === 0 ? "Due today" : plural(n, "day") + " left"));
+    if (b.due && b.dueNote) side.appendChild(el("span", null, b.dueNote));
+    if (isNew(b)) side.appendChild(el("span", "new", "New today"));
+    else if (b.changed && b.changed === state.updated) side.appendChild(el("span", "new", "Changed today"));
+    if (b.firstSeen && !isNew(b)) side.appendChild(el("span", null, "Listed " + fmtShort(b.firstSeen)));
+    if (b.lastChecked) side.appendChild(el("span", null, "Checked " + fmtShort(b.lastChecked)));
+    box.appendChild(body); box.appendChild(side);
+    return box;
+  }
+  function render() {
+    var main = $("main"), open = state.bids.filter(isOpen), shown = open.filter(matches).sort(byDue);
+    main.textContent = "";
+    var fresh = shown.filter(isNew);
+    var s1 = el("section"), h1 = el("h2", null, "New today");
+    if (fresh.length) h1.appendChild(el("small", null, String(fresh.length)));
+    s1.appendChild(h1);
+    if (fresh.length) fresh.forEach(function (b) { s1.appendChild(entry(b)); });
+    else s1.appendChild(el("p", "none", open.filter(isNew).length ? "No new solicitation matches the current filters." : "Nothing new today."));
+    main.appendChild(s1);
+    var s2 = el("section"), h2 = el("h2", null, "All open");
+    h2.appendChild(el("small", null, String(shown.length)));
+    s2.appendChild(h2);
+    SECTIONS.forEach(function (s) {
+      var part = shown.filter(function (b) { return b.section === s.key; });
+      if (!part.length) return;
+      s2.appendChild(el("p", "group", s.title));
+      part.forEach(function (b) { s2.appendChild(entry(b)); });
+    });
+    if (!shown.length) s2.appendChild(el("p", "none", open.length ? "No open solicitation matches the current filters." : "No open solicitations are listed yet."));
+    main.appendChild(s2);
+
+    var body = $("soon"); body.textContent = "";
+    var rows = open.filter(function (b) { var n = daysLeft(b); return n !== null && n <= 14; }).sort(byDue);
+    if (!rows.length) { var tr0 = el("tr"), td0 = el("td", null, "Nothing due in the next 14 days."); td0.style.color = "var(--muted)"; tr0.appendChild(td0); body.appendChild(tr0); }
+    rows.forEach(function (b) {
+      var tr = el("tr"), d = parseDate(b.due), when = el("td", "when", d.toLocaleDateString("en-US", { month: "short", day: "numeric" }));
+      when.appendChild(el("span", null, String(d.getFullYear())));
+      var what = el("td"), u = safeUrl(b.url);
+      if (u) { var a = el("a", null, b.title); a.href = u; a.target = "_blank"; a.rel = "noopener noreferrer"; what.appendChild(a); } else what.textContent = b.title;
+      tr.appendChild(when); tr.appendChild(what); body.appendChild(tr);
+    });
+  }
+  function renderTop() {
+    var open = state.bids.filter(isOpen), fresh = open.filter(isNew).length, note = $("note"), r = state.run || {};
+    $("dateline").textContent = state.updated ? "Last checked " + fmtLong(state.updated) : "Open government solicitations for Goodpointe Technology";
+    $("lead").textContent = (fresh ? plural(fresh, "new solicitation") + " today. " : "Nothing new today. ") + plural(open.length, "open solicitation") + " listed.";
+    var parts = [];
+    if (typeof r.sourcesRead === "number") parts.push(plural(r.sourcesRead, "source") + " read");
+    var failed = Array.isArray(r.sourcesFailed) ? r.sourcesFailed.filter(function (s) { return typeof s === "string" && s; }) : [];
+    if (failed.length) parts.push("not reached: " + failed.join(", "));
+    var stale = state.updated && (today() - parseDate(state.updated)) / 86400000 > 3;
+    note.textContent = ""; note.hidden = !(parts.length || stale);
+    if (stale) note.appendChild(el("span", "fail", "The daily check has not updated this page since " + fmtShort(state.updated) + ". "));
+    if (parts.length) note.appendChild(document.createTextNode("Last run: " + parts.join("; ") + "."));
+  }
+  function fill(id, values, labelOf) {
+    var sel = $(id);
+    values.forEach(function (v) { var o = el("option", null, labelOf ? labelOf(v) : v); o.value = v; sel.appendChild(o); });
+  }
+  ["sec", "st", "due"].forEach(function (id) { $(id).addEventListener("change", function () { state[id] = this.value; render(); }); });
+  $("q").addEventListener("input", function () { state.q = this.value.trim().toLowerCase(); render(); });
+
+  fetch("bids.json", { cache: "no-store" })
+    .then(function (r) { if (!r.ok) throw new Error("status " + r.status); return r.json(); })
+    .then(function (data) {
+      var known = {}; SECTIONS.forEach(function (s) { known[s.key] = s.title; });
+      state.bids = (data && Array.isArray(data.bids) ? data.bids : []).filter(function (b) { return b && b.title && known[b.section]; });
+      state.updated = data && parseDate(data.updated) ? data.updated : null;
+      state.run = data && data.run;
+      var open = state.bids.filter(isOpen), secs = {}, sts = {};
+      open.forEach(function (b) { secs[b.section] = 1; if (b.state) sts[b.state] = 1; });
+      fill("sec", SECTIONS.map(function (s) { return s.key; }).filter(function (k) { return secs[k]; }), function (k) { return known[k]; });
+      fill("st", Object.keys(sts).sort());
+      renderTop(); render();
+    })
+    .catch(function () { $("lead").textContent = "The list could not be loaded. Reload the page to try again."; });
+})();
+</script>
+</body>
+</html>

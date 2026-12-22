@@ -1,0 +1,21 @@
+name: Check bids
+on:
+  push:
+    paths: ["bids.json", "sources.json", "scripts/validate.py"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Check the data, and that no open entry was dropped
+        run: |
+          if git show HEAD~1:bids.json > /tmp/previous.json 2>/dev/null; then
+            python3 scripts/validate.py /tmp/previous.json
+          else
+            python3 scripts/validate.py
+          fi

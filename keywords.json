@@ -1,0 +1,32 @@
+{
+  "note": "People edit this file. The daily run reads it and never changes it. Set a section's \"on\" to false to stop listing that kind of work.",
+  "sections": [
+    { "key": "pavement-software", "title": "Pavement management software", "on": true,
+      "terms": ["pavement management system", "pavement management software", "pavement management program", "pavement asset management", "pavement condition index", "PCI", "PAVER", "MicroPAVER"] },
+    { "key": "pavement-surveys", "title": "Pavement surveys and data collection", "on": true,
+      "terms": ["pavement condition survey", "pavement condition assessment", "pavement condition data collection", "pavement inspection", "pavement rating", "automated pavement imaging", "LiDAR asset inventory", "right of way asset inventory"] },
+    { "key": "planning", "title": "Planning and consulting", "on": true,
+      "terms": ["pavement management plan", "pavement maintenance and rehabilitation plan", "pavement preservation plan", "capital improvement plan for streets", "multi-year pavement budget analysis", "pavement performance modeling"] },
+    { "key": "asset-software", "title": "Asset management software", "on": true,
+      "terms": ["infrastructure asset management software", "public works asset management system", "enterprise asset management for public works", "GIS-based asset management", "asset management system implementation"] },
+    { "key": "signs-row", "title": "Signs and right of way", "on": true,
+      "terms": ["sign inventory", "sign management system", "sign retroreflectivity inventory", "sidewalk inventory", "sidewalk condition assessment", "curb ramp inventory", "ADA transition plan inventory", "street light inventory", "pavement marking inventory"] },
+    { "key": "water-sewer", "title": "Water and sewer", "on": true,
+      "terms": ["sewer asset management", "water main asset inventory", "storm drainage inventory", "stormwater asset management", "utility asset management software"] },
+    { "key": "parks", "title": "Parks", "on": true,
+      "terms": ["park asset management", "park asset inventory", "park facility condition inventory"] },
+    { "key": "work-management", "title": "Work management", "on": true,
+      "terms": ["work order software", "work order management system", "maintenance management system", "computerized maintenance management system", "CMMS"] },
+    { "key": "vehicle-location", "title": "Vehicle location", "on": true,
+      "terms": ["automatic vehicle location", "AVL system", "snowplow tracking", "fleet tracking for public works"] }
+  ],
+  "exclude": [
+    "Construction, paving, resurfacing, reconstruction, striping or repair work itself",
+    "Materials, equipment, vehicles, supplies and fuel",
+    "Engineering design, construction inspection, surveying and staking, materials testing",
+    "Corridor studies, traffic studies and comprehensive plans with no inventory or management system in scope",
+    "Software for anything other than public infrastructure: finance, HR, permitting only, library, police, investment and similar",
+    "IT hardware, networks and general IT services",
+    "Grants and funding calls, where the agency is giving money, not buying"
+  ]
+}

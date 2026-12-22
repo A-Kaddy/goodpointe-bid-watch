@@ -1,0 +1,30 @@
+{
+  "note": "People edit this file. The daily run reads it and never changes it. Every source here was read with a plain request and no sign-in on 2026-12-22, and its robots.txt did not forbid automated reading. Do not add sites that need a sign-in, show a bot check, or forbid automated access.",
+  "states": ["Minnesota", "North Dakota", "Oklahoma", "California"],
+  "sources": [
+    { "name": "MnDOT consultant notices", "state": "Minnesota", "url": "https://www.dot.state.mn.us/consult/notices.html", "how": "One page. Each notice has a title, date posted, due date and description." },
+    { "name": "Sourcewell solicitations", "state": "Minnesota", "url": "https://www.sourcewell-mn.gov/en-US/solicitations", "how": "A cooperative purchasing agency based in Minnesota; its contracts are used by agencies nationwide. The list is in the page as embedded JSON (solicitationName, closeOfBidRequests). Detail pages are /solicitations/<number>." },
+    { "name": "Metropolitan Council contracting", "state": "Minnesota", "url": "https://metrocouncil.org/About-Us/What-We-Do/DoingBusiness/Contracting-Opportunities.aspx", "how": "A table: number, title, posted date, due date, type." },
+    { "name": "League of Minnesota Cities RFPs", "state": "Minnesota", "url": "https://www.lmc.org/marketplace/requests-for-proposals/", "how": "A list of RFPs from Minnesota cities, many of them small, with due dates." },
+    { "name": "Washington County MN bids", "state": "Minnesota", "url": "https://www.washingtoncountymn.gov/Bids.aspx", "how": "A list of open bids with closing dates." },
+    { "name": "Anoka County bids", "state": "Minnesota", "url": "https://www.anokacountymn.gov/Bids.aspx", "how": "A list of open bids with closing dates. Often empty." },
+    { "name": "Rochester MN bids", "state": "Minnesota", "url": "https://www.rochestermn.gov/business-development/bid-proposal-requests/", "how": "A list of open requests with due dates." },
+    { "name": "Bloomington MN bids", "state": "Minnesota", "url": "https://www.bloomingtonmn.gov/eng/business/bids-and-requests-proposals?page=0", "how": "A list of titles. Open each relevant title's own page for the due date." },
+    { "name": "Duluth bids", "state": "Minnesota", "url": "https://duluthmn.gov/purchasing/bids-request-for-proposals/", "how": "A list of open bids and RFPs. Documents are PDFs." },
+    { "name": "NDDOT local and MPO consultant RFPs", "state": "North Dakota", "url": "https://www.dot.nd.gov/dot/view/lpampoqbs.aspx", "how": "One page carrying consultant RFPs from North Dakota cities, counties and planning organizations, with open and close dates." },
+    { "name": "NDDOT state consultant RFPs", "state": "North Dakota", "url": "https://www.dot.nd.gov/dot/view/qbs.aspx", "how": "One page of state-project consultant RFPs with open and close dates." },
+    { "name": "Fargo bids", "state": "North Dakota", "url": "https://fargond.gov/work/bids-rfqs-rfps", "how": "A table of current bids, RFQs and RFPs with due dates." },
+    { "name": "Bismarck bids", "state": "North Dakota", "url": "https://www.bismarcknd.gov/Bids.aspx", "how": "A list of open bids with closing dates. Wait 10 seconds between requests to this site." },
+    { "name": "West Fargo bids", "state": "North Dakota", "url": "https://www.westfargond.gov/Bids.aspx", "how": "A list of open bids with closing dates. Often empty." },
+    { "name": "Minot bids", "state": "North Dakota", "url": "https://www.minotnd.gov/Bids.aspx", "how": "A list of open bids with closing dates." },
+    { "name": "Fargo-Moorhead Metro COG RFPs", "state": "North Dakota", "url": "https://fmmetrocog.org/projects-rfps", "how": "A short list of open RFPs. Often empty. Covers Fargo ND and Moorhead MN." },
+    { "name": "Oklahoma DOT open solicitations", "state": "Oklahoma", "url": "https://oklahoma.gov/content/dam/ok/en/odot/procurement/csv-page-files/procurement-open.csv", "how": "A small CSV file: number, title, closing date, status. The page people read is https://oklahoma.gov/odot/business-center/procurement/solicitations/open.html; use that as the official link." },
+    { "name": "Tulsa bid opportunities", "state": "Oklahoma", "url": "https://www.cityoftulsa.org/government/departments/finance/selling-to-the-city/bid-opportunities-and-results/", "how": "A list of open bids and RFPs with due dates." },
+    { "name": "Norman bids", "state": "Oklahoma", "url": "https://www.normanok.gov/businesses/bids-rfps-rfqs", "how": "A list that also keeps old closed items. Use only items whose due date has not passed." },
+    { "name": "Edmond bids", "state": "Oklahoma", "url": "https://www.edmondok.gov/Bids.aspx", "how": "A list of open bids with closing dates. Often empty." },
+    { "name": "ACOG RFPs", "state": "Oklahoma", "url": "https://www.acogok.org/rfps/", "how": "Central Oklahoma's regional planning agency. A short list of RFPs with due dates." },
+    { "name": "San Bernardino County ePro", "state": "California", "url": "https://epro.sbcounty.gov/bso/view/search/external/advancedSearchBid.xhtml?openBids=true", "how": "The full list of open bids (a few dozen rows) with opening dates. Read the whole list and pick the relevant rows." },
+    { "name": "FindRFP keyword search", "state": "all", "url": "https://www.findrfp.com/service/search.aspx?s=pavement+management", "how": "A lead finder, not an official source. Shows title, state and issue date only. Run it for these phrases in place of pavement+management: pavement+management, pavement+condition, asset+management+software, work+order+software. Keep only rows in the four states issued in the last 45 days, then find the agency's own posting by web search. No official posting found means no entry." },
+    { "name": "Web search", "state": "all", "url": "https://www.google.com/", "how": "A backstop, not a page to fetch. Use the web search tool as described in AGENT.md. It counts as read when at least one search returned results." }
+  ]
+}
