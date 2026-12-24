@@ -1,12 +1,12 @@
 {
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "run": {
     "sourcesRead": 24,
     "sourcesFailed": [],
-    "added": 0,
+    "added": 1,
     "changed": 0,
-    "closed": 0,
-    "dropped": 1
+    "closed": 1,
+    "dropped": 0
   },
   "bids": [
     {
@@ -21,7 +21,7 @@
       "dueNote": "Respond by 4:00 p.m. Central",
       "url": "https://mnmapo.org/wp-content/uploads/2026/11/2027-ada-transition-plan-update-rfp.pdf",
       "source": "League of Minnesota Cities RFPs",
-      "status": "open",
+      "status": "closed",
       "firstSeen": "2026-12-22",
       "lastChecked": "2026-12-23"
     },
@@ -39,7 +39,7 @@
       "source": "Sourcewell solicitations",
       "status": "open",
       "firstSeen": "2026-12-22",
-      "lastChecked": "2026-12-23"
+      "lastChecked": "2026-12-24"
     },
     {
       "id": "nd-fargo-2027-street-light-inventory",
@@ -55,7 +55,23 @@
       "source": "Fargo bids",
       "status": "open",
       "firstSeen": "2026-12-22",
-      "lastChecked": "2026-12-23"
+      "lastChecked": "2026-12-24"
+    },
+    {
+      "id": "nd-bismarck-permit-license-asset-management-system",
+      "section": "asset-software",
+      "agency": "City of Bismarck",
+      "state": "North Dakota",
+      "title": "RFP for PERMIT, LICENSE, & ASSET MANAGEMENT SYSTEM",
+      "wants": "A cloud-hosted system for permitting, licensing, inspections and code enforcement, plus enterprise asset management and work order management, either built in or as a separate integrated system.",
+      "quote": "In addition, the City is seeking solutions that can support enterprise Asset Management and Work Order Management, either as integrated components of the same platform or as a standalone system that interoperates with the permitting and licensing solution.",
+      "due": "2027-02-28",
+      "dueNote": "Closes 11:59 PM. City status note: submittal review for minimum qualifications",
+      "url": "https://www.bismarcknd.gov/Bids.aspx?bidID=1324",
+      "source": "Bismarck bids",
+      "status": "open",
+      "firstSeen": "2026-12-24",
+      "lastChecked": "2026-12-24"
     }
   ]
 }
